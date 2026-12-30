@@ -1,0 +1,113 @@
+"""
+Problem: Ceil in a Binary Search Tree
+
+Pattern: BST Traversal / Candidate Tracking
+
+Key Observation:
+Ceil is the smallest value greater than or equal to
+the given key.
+
+- If key == current.data, we found the exact answer.
+- If key < current.data, current can be a candidate.
+  Move left to find a potentially smaller candidate.
+- If key > current.data, move right because the
+  current node and its left subtree are too small.
+
+Approach:
+1. Initialize ceil = -1.
+2. Start traversal from the root.
+3. If an exact match is found, return it.
+4. If current.data > key, update ceil and move left.
+5. Otherwise, move right.
+6. Return the stored candidate after traversal.
+
+Pseudocode:
+
+FUNCTION findCeil(root, key):
+
+    ceil = -1
+    current = root
+
+    WHILE current is not NULL:
+
+        IF current.data == key:
+            RETURN current.data
+
+        ELSE IF key < current.data:
+            ceil = current.data
+            current = current.left
+
+        ELSE:
+            current = current.right
+
+    RETURN ceil
+
+Complexity:
+Time: O(H) - H is the height of the BST.
+Space: O(1) - Iterative approach uses constant space.
+"""
+
+
+class TreeNode:
+    def __init__(self, value):
+        self.data = value
+        self.left = None
+        self.right = None
+
+
+def find_ceil(root, key):
+
+    ceil = -1
+    current = root
+
+    while current is not None:
+
+        if current.data == key:
+            return current.data
+
+        elif key < current.data:
+            ceil = current.data
+            current = current.left
+
+        else:
+            current = current.right
+
+    return ceil
+
+
+if __name__ == "__main__":
+
+    # Construct BST:
+    #
+    #             10
+    #            /  \
+    #           5    15
+    #          / \   / \
+    #         2   7 12  20
+
+    root = TreeNode(10)
+
+    root.left = TreeNode(5)
+    root.right = TreeNode(15)
+
+    root.left.left = TreeNode(2)
+    root.left.right = TreeNode(7)
+
+    root.right.left = TreeNode(12)
+    root.right.right = TreeNode(20)
+
+    # Test 1: Key exists between two nodes
+    key = 11
+    print(f"Ceil of {key}: {find_ceil(root, key)}")
+
+    # Test 2: Exact match
+    key = 7
+    print(f"Ceil of {key}: {find_ceil(root, key)}")
+
+    # Test 3: Key greater than maximum BST value
+    key = 25
+    print(f"Ceil of {key}: {find_ceil(root, key)}")
+
+    # Test 4: Key smaller than minimum BST value
+    key = 1
+    print(f"Ceil of {key}: {find_ceil(root, key)}")
